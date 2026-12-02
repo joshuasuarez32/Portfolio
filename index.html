@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.add('js');</script>
+  <title>Alfari Yusuf &amp; Joshua Suarez — Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & Oswald -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --reveal-dur: 0.7s;
+      --reveal-shift: 22px;
+      --stagger-step: 90ms;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: #bd241d;
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #ffffff;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* Full-Screen Preloader Overlay */
+    .preloader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #05070e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
+    }
+
+    .preloader-overlay.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .preloader-counter-row {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .preloader-number {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 72px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preloader-percent {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 31px;
+      font-weight: 700;
+      color: #2563eb;
+      margin-left: 3px;
+    }
+
+    .preloader-track {
+      width: 240px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+      overflow: hidden;
+      margin-bottom: 13px;
+    }
+
+    .preloader-fill {
+      width: 0%;
+      height: 100%;
+      background: #2563eb;
+      border-radius: 9999px;
+      transition: width 0.08s linear;
+    }
+
+    .preloader-caption {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.68);
+      letter-spacing: 0.02em;
+      text-align: center;
+    }
+
+    /* Warm Multi-Stop Sunset Gradient Canvas */
+    .sunset-canvas {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 6% 96%, #c59b4e 0%, rgba(197, 155, 78, 0.72) 24%, rgba(235, 90, 40, 0) 56%),
+        radial-gradient(circle at 92% 14%, #b31e18 0%, rgba(189, 36, 29, 0.85) 38%, rgba(235, 90, 40, 0) 72%),
+        linear-gradient(125deg, #c59b4e 0%, #de7737 26%, #eb5a28 54%, #d33720 80%, #bd241d 100%);
+    }
+
+    /* Subtle Ambient Light Motes Canvas */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.32;
+    }
+
+    /* Top Centered Pill Navigation Bar */
+    .nav-pill-container {
+      background: rgba(92, 22, 17, 0.58);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 224, 204, 0.24);
+      box-shadow: 0 12px 30px rgba(54, 10, 7, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+      padding: 6px 8px 6px 12px;
+    }
+
+    .nav-item {
+      color: rgba(255, 245, 238, 0.86);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      padding: 7px 18px;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-item:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-item.active {
+      background: #ffffff;
+      color: #261614;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(42, 8, 6, 0.22);
+    }
+
+    .audio-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 228, 212, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .audio-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Warm Ivory-to-White Editorial Headline */
+    .headline-gradient {
+      background: linear-gradient(180deg, #ffffff 15%, #fff0dc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    /* Primary Blue CTA Button ('View Projects ->') */
+    .btn-primary-blue {
+      background: #2563eb;
+      color: #ffffff;
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 26px rgba(29, 78, 216, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary-blue:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(29, 78, 216, 0.45);
+    }
+
+    /* Dark Secondary CTA Button ('Contact Me') */
+    .btn-secondary-dark {
+      background: rgba(20, 12, 12, 0.62);
+      border: 1px solid rgba(255, 245, 236, 0.24);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
+      cursor: pointer;
+    }
+
+    .btn-secondary-dark:hover {
+      background: rgba(20, 12, 12, 0.78);
+      border-color: rgba(255, 255, 255, 0.42);
+      transform: translateY(-1px);
+    }
+
+    /* Social Icon Tiles */
+    .social-tile {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(22, 12, 11, 0.36);
+      border: 1px solid rgba(255, 245, 236, 0.26);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff5ec;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .social-tile:hover {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #16100f;
+      transform: translateY(-1px);
+    }
+
+    /* Hanging Lanyard & ID Card Assembly */
+    .lanyard-pivot {
+      position: absolute;
+      top: -20px;
+      right: 11%;
+      transform-origin: 50% 0%;
+      transform: rotate(-16.5deg);
+      z-index: 15;
+      cursor: grab;
+      will-change: transform;
+      filter: drop-shadow(-14px 26px 34px rgba(0, 0, 0, 0.68));
+    }
+
+    .lanyard-pivot:active {
+      cursor: grabbing;
+    }
+
+    .lanyard-strap {
+      width: 34px;
+      height: 210px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, #0b0d12 0%, #171a22 30%, #111319 70%, #090b0f 100%);
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 20px;
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.85);
+    }
+
+    .strap-branding {
+      writing-mode: vertical-rl;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #e5e7eb;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      opacity: 0.92;
+    }
+
+    .clasp-assembly {
+      width: 44px;
+      height: 36px;
+      margin: -4px auto -6px auto;
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .clasp-loop {
+      width: 32px;
+      height: 14px;
+      background: linear-gradient(180deg, #1b1e26 0%, #0e1015 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 4px;
+    }
+
+    .clasp-metal {
+      width: 14px;
+      height: 18px;
+      margin-top: -2px;
+      background: linear-gradient(90deg, #6b7280 0%, #e5e7eb 45%, #4b5563 100%);
+      border-radius: 3px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+    }
+
+    .clasp-clip {
+      width: 38px;
+      height: 11px;
+      margin-top: -2px;
+      background: linear-gradient(180deg, #272b36 0%, #12141b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 4px 4px 2px 2px;
+    }
+
+    .id-card-frame {
+      width: 248px;
+      height: 356px;
+      background: linear-gradient(145deg, #161922 0%, #0c0e14 100%);
+      border-radius: 16px;
+      padding: 11px;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.14),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.8),
+        0 20px 45px rgba(0, 0, 0, 0.7);
+      position: relative;
+    }
+
+    .id-slot-punch {
+      width: 44px;
+      height: 6px;
+      background: #05070e;
+      border-radius: 999px;
+      margin: -4px auto 6px auto;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .id-card-inner {
+      width: 100%;
+      height: calc(100% - 8px);
+      background: linear-gradient(180deg, #f3f4f6 0%, #e5e7eb 62%, #d1d5db 100%);
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      color: #111827;
+      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.14);
+    }
+
+    .font-condensed {
+      font-family: 'Oswald', sans-serif;
+    }
+
+    .vertical-edge-text {
+      position: absolute;
+      right: -46px;
+      top: 175px;
+      transform: rotate(-90deg);
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 14.5px;
+      letter-spacing: 0.04em;
+      color: #18181b;
+      white-space: nowrap;
+      z-index: 5;
+    }
+
+    /* Iron Spider-Drone: fixed at screen centre, spins in place, always sits BEHIND page content */
+    .spider-actor {
+      --spider-w: clamp(260px, 46vmin, 460px);
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      width: var(--spider-w);
+      height: calc(var(--spider-w) * 230 / 220);
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      user-select: none;
+    }
+
+    .spider-spin {
+      width: 100%;
+      height: 100%;
+      transform-origin: 50% 50%;
+      animation: spiderSpin 24s linear infinite;
+      will-change: transform;
+      backface-visibility: hidden;
+      filter: drop-shadow(0 0 14px rgba(0, 0, 0, 0.55));
+    }
+
+    .spider-actor svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    @keyframes spiderSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Hero entrance (plays once, after the preloader) */
+    [data-hero] {
+      transition:
+        opacity 0.75s var(--ease-out),
+        transform 0.75s var(--ease-out);
+      transition-delay: calc(var(--i, 0) * var(--stagger-step));
+    }
+
+    .js:not(.is-loaded) [data-hero] {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+    }
+
+    /* One-time scroll reveals: fade + small upward move, shared timing everywhere */
+    .js .reveal-popup {
+      opacity: 0;
+      transform: translate3d(0, var(--reveal-shift), 0);
+      transition:
+        opacity var(--reveal-dur) var(--ease-out),
+        transform var(--reveal-dur) var(--ease-out);
+    }
+
+    .js .reveal-popup.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .js .reveal-popup.reveal-delay-1 { transition-delay: 0.08s; }
+    .js .reveal-popup.reveal-delay-2 { transition-delay: 0.16s; }
+    .js .reveal-popup.reveal-delay-3 { transition-delay: 0.24s; }
+
+    /* About intro: staggered text reveal */
+    .js .reveal-popup.stagger-item {
+      transition-delay: calc(var(--i, 0) * var(--stagger-step));
+    }
+
+    /* After the reveal has finished, drop the delay so hover responds instantly */
+    .js .reveal-popup.reveal-done {
+      transition:
+        transform 0.28s var(--ease-out),
+        border-color 0.28s ease,
+        background-color 0.28s ease;
+      transition-delay: 0s;
+    }
+
+    .js .reveal-popup.no-transition {
+      transition: none !important;
+    }
+
+    #about .glass-surface-card.reveal-done:hover,
+    #portfolio .glass-surface-card.reveal-done:hover {
+      transform: translate3d(0, -3px, 0);
+      border-color: rgba(255, 245, 236, 0.32);
+      background-color: rgba(24, 12, 11, 0.6);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .js .reveal-popup,
+      [data-hero] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .spider-spin {
+        animation-play-state: paused;
+      }
+    }
+
+    /* Empty Circular Avatar Frame (No Photo Added Yet) */
+    .avatar-empty-frame {
+      width: 148px;
+      height: 148px;
+      min-width: 148px;
+      border-radius: 9999px;
+      background: rgba(24, 12, 11, 0.34);
+      border: 2px solid rgba(255, 245, 236, 0.34);
+      box-shadow: 0 12px 30px rgba(62, 12, 8, 0.22), inset 0 2px 10px rgba(0, 0, 0, 0.24);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Currently Section Icon Badges */
+    .currently-icon-badge {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 9999px;
+      background: rgba(24, 12, 11, 0.56);
+      border: 1px solid rgba(255, 245, 236, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff5ec;
+      box-shadow: 0 6px 16px rgba(56, 10, 7, 0.2);
+    }
+
+    /* Interactive Stacked TRAIT Card Deck */
+    .trait-deck {
+      position: relative;
+      width: 245px;
+      height: 152px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .trait-card-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: rgba(24, 12, 11, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 245, 236, 0.2);
+      box-shadow: 0 16px 34px rgba(45, 8, 6, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .trait-card-back-2 {
+      transform: translate(16px, -16px) rotate(7deg);
+      opacity: 0.45;
+      z-index: 1;
+    }
+
+    .trait-card-back-1 {
+      transform: translate(8px, -8px) rotate(3.5deg);
+      opacity: 0.72;
+      z-index: 2;
+    }
+
+    .trait-card-front {
+      transform: translate(0, 0) rotate(-3deg);
+      z-index: 3;
+    }
+
+    .trait-deck:hover .trait-card-front {
+      transform: translate(-2px, -3px) rotate(-1.5deg);
+    }
+
+    .trait-deck:hover .trait-card-back-1 {
+      transform: translate(12px, -11px) rotate(5deg);
+    }
+
+    .trait-deck:hover .trait-card-back-2 {
+      transform: translate(22px, -20px) rotate(9deg);
+    }
+
+    /* Clean Dark-Tinted Surface Cards for Portfolio & Contact */
+    .glass-surface-card {
+      background: rgba(24, 12, 11, 0.52);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 245, 236, 0.18);
+      border-radius: 16px;
+    }
+
+    /* Non-intrusive Toast Notification */
+    .subtle-toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(22, 12, 11, 0.88);
+      border: 1px solid rgba(255, 245, 236, 0.24);
+      color: #fff5ec;
+      font-size: 12.5px;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 50;
+    }
+
+    .subtle-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .lanyard-pivot {
+        right: 3%;
+        transform: rotate(-14deg) scale(0.84);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .lanyard-pivot {
+        position: relative;
+        top: 0;
+        right: auto;
+        margin: 20px auto 0 auto;
+        transform: rotate(-8deg) scale(0.85);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .avatar-empty-frame {
+        width: 124px;
+        height: 124px;
+        min-width: 124px;
+      }
+      .nav-item {
+        padding: 6px 12px;
+        font-size: 12.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Full-Screen Preloader Overlay -->
+  <div id="preloaderOverlay" class="preloader-overlay" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Loading portfolio assets">
+    <div class="preloader-counter-row">
+      <span id="preloaderNumber" class="preloader-number">0</span>
+      <span class="preloader-percent">%</span>
+    </div>
+    <div class="preloader-track">
+      <div id="preloaderFill" class="preloader-fill"></div>
+    </div>
+    <p class="preloader-caption">Loading assets...</p>
+  </div>
+
+  <!-- Main Portfolio Page Container -->
+  <div class="sunset-canvas">
+    <!-- Subtle Ambient Starfield Canvas -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Top Centered Pill Navigation Bar -->
+    <header class="sticky top-0 z-30 w-full flex justify-center pt-6 px-4">
+      <nav class="nav-pill-container flex items-center gap-0.5 sm:gap-1" aria-label="Primary Navigation">
+        <a href="#home" class="nav-item active" data-section="home">Home</a>
+        <a href="#about" class="nav-item" data-section="about">About</a>
+        <a href="#portfolio" class="nav-item" data-section="portfolio">Portfolio</a>
+        <a href="#contact" class="nav-item" data-section="contact">Contact</a>
+
+        <span class="h-[20px] w-[1px] bg-[#ffe4d4]/25 ml-1 mr-2.5" aria-hidden="true"></span>
+
+        <button type="button" id="audioToggle" class="audio-btn" aria-label="Toggle Sound" title="Toggle Sound">
+          <svg id="iconSoundOn" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <!-- 1. HOME HERO SECTION (#home) -->
+    <section id="home" class="relative z-10 min-h-[calc(100vh-88px)] w-full max-w-[1260px] mx-auto px-6 sm:px-12 lg:px-16 pt-8 pb-16 flex flex-col md:flex-row items-center">
+      <!-- Left Hero Column -->
+      <div class="w-full md:w-[58%] pt-6 md:pt-0 text-left">
+        <h1 data-hero style="--i:0" class="tracking-[-0.03em] select-text drop-shadow-[0_4px_20px_rgba(74,15,10,0.18)]">
+          <span class="block headline-gradient text-[42px] sm:text-[52px] lg:text-[58px] font-extrabold leading-[1.06]">
+            Welcome to
+          </span>
+          <span class="block text-white text-[42px] sm:text-[52px] lg:text-[58px] font-extrabold leading-[1.1] mt-0.5">
+            My Portfolio
+          </span>
+        </h1>
+
+        <p data-hero style="--i:1" class="text-[#fff5ec] text-[17px] sm:text-[19px] font-semibold mt-3.5 tracking-[-0.015em]">
+          3D Creative Developer
+        </p>
+
+        <p data-hero style="--i:2" class="text-[#fff5ec]/90 text-[13.5px] sm:text-[14.5px] leading-[1.7] max-w-[475px] mt-5 font-normal">
+          Starting from curiosity, it has now become a passion. I love experimenting with code, exploring new technologies, and turning ideas into something real. From engaging web interfaces to fun 3D interactions, I always strive to build something that doesn't just look cool, but also feels great to use.
+        </p>
+
+        <!-- Primary Blue 'View Projects ->' & Dark 'Contact Me' Buttons -->
+        <div data-hero style="--i:3" class="flex flex-wrap items-center gap-3.5 mt-7">
+          <button type="button" id="btnViewProjects" class="btn-primary-blue">
+            <span>View Projects</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+
+          <button type="button" id="btnContactMe" class="btn-secondary-dark">
+            <span>Contact Me</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+
+        <!-- FIND ME Social Icon Row -->
+        <div data-hero style="--i:4" class="flex items-center gap-2.5 mt-10">
+          <span class="text-[10.5px] font-semibold tracking-[0.1em] text-[#fff5ec]/80 uppercase mr-1.5">
+            FIND ME
+          </span>
+
+          <a href="#github" data-social="GitHub" class="social-tile" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+          </a>
+
+          <a href="#instagram" data-social="Instagram" class="social-tile" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+
+          <a href="#tiktok" data-social="TikTok" class="social-tile" aria-label="TikTok">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Side Hanging ID Card & Lanyard -->
+      <div id="lanyardPivot" class="lanyard-pivot" title="Drag or hover badge">
+        <div class="lanyard-strap">
+          <div class="strap-branding">
+            <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border border-white/70 text-[8px] font-bold">
+              A
+            </span>
+            <span>Alfari Yusuf</span>
+          </div>
+        </div>
+
+        <div class="clasp-assembly">
+          <div class="clasp-loop"></div>
+          <div class="clasp-metal"></div>
+          <div class="clasp-clip"></div>
+        </div>
+
+        <div class="id-card-frame">
+          <div class="id-slot-punch"></div>
+
+          <div class="id-card-inner">
+            <div class="flex items-center justify-between px-3.5 pt-2.5">
+              <span class="bg-[#18181b] text-white text-[8px] font-bold tracking-[0.08em] px-2 py-[2px] rounded-[2px] uppercase">
+                JUNIOR
+              </span>
+
+              <div class="flex items-center gap-1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="10" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.5" />
+                  <polygon points="12,5 17,12 12,19 7,12" fill="#38bdf8" />
+                  <circle cx="12" cy="12" r="2.5" fill="#facc15" />
+                </svg>
+                <div class="leading-[1.05] text-[5.5px] font-extrabold text-[#1e293b] uppercase">
+                  <div>SMK</div>
+                  <div>NEGERI</div>
+                  <div>SEMARANG</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-3 mt-0.5 relative z-[2]">
+              <div class="font-condensed font-bold text-[43px] leading-[0.92] tracking-[-0.02em] text-[#18181b] uppercase">
+                DEVELOPER
+              </div>
+            </div>
+
+            <div class="relative mx-3.5 mt-[-6px] h-[196px] bg-[#2a3342] rounded-[4px] overflow-hidden border border-black/15 z-[3]">
+              <div class="absolute inset-0" style="background: radial-gradient(circle at 35% 30%, #4b5d78 0%, #263142 60%, #171e2b 100%);"></div>
+
+              <svg viewBox="0 0 220 230" class="relative z-[2] w-full h-full object-cover" preserveAspectRatio="xMidYMin slice">
+                <defs>
+                  <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f1c6a7" />
+                    <stop offset="65%" stop-color="#dfa784" />
+                    <stop offset="100%" stop-color="#c68967" />
+                  </linearGradient>
+                  <linearGradient id="suitGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#272a36" />
+                    <stop offset="50%" stop-color="#191b24" />
+                    <stop offset="100%" stop-color="#0f1117" />
+                  </linearGradient>
+                  <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1e1b1e" />
+                    <stop offset="100%" stop-color="#0d0c0e" />
+                  </linearGradient>
+                </defs>
+
+                <path d="M94 96 L124 96 L128 134 L90 134 Z" fill="#cf9574" />
+                <polygon points="86,125 132,125 142,215 76,215" fill="#f1f5f9" />
+                <polygon points="94,120 109,136 96,144 86,127" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+                <polygon points="124,120 109,136 122,144 132,127" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="0.8" />
+                <polygon points="105,135 113,135 116,185 109,194 102,185" fill="#1e293b" />
+                <path d="M40,148 C48,130 72,123 92,121 L109,165 L126,121 C146,123 170,130 178,148 L192,230 L28,230 Z" fill="url(#suitGrad)" />
+                <polygon points="92,121 109,165 95,172 80,134" fill="#232734" stroke="#11131a" stroke-width="1" />
+                <polygon points="126,121 109,165 123,172 138,134" fill="#1f222e" stroke="#11131a" stroke-width="1" />
+                <circle cx="144" cy="158" r="9.5" fill="#0ea5e9" stroke="#e2e8f0" stroke-width="1.2" />
+                <circle cx="144" cy="158" r="5" fill="#1e3a8a" />
+                <circle cx="144" cy="158" r="2" fill="#facc15" />
+                <path d="M42,174 Q110,162 174,176 L178,206 Q110,196 40,206 Z" fill="#1c1f29" stroke="#0e1016" stroke-width="1.5" />
+                <ellipse cx="82" cy="183" rx="13" ry="7" fill="url(#skinGrad)" transform="rotate(-8 82 183)" />
+                <path d="M81,54 C81,30 137,30 137,54 C138,76 132,96 109,103 C86,96 80,76 81,54 Z" fill="url(#skinGrad)" />
+                <ellipse cx="80" cy="68" rx="4.5" ry="9" fill="#d69c7a" />
+                <ellipse cx="138" cy="68" rx="4.5" ry="9" fill="#c78a68" />
+                <path d="M78,62 C75,36 90,20 112,21 C132,22 144,36 140,61 C138,48 131,42 122,43 C112,45 103,48 94,44 C86,41 81,49 78,62 Z" fill="url(#hairGrad)" />
+                <path d="M89,57 Q97,54 104,57" fill="none" stroke="#1f1b1d" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M114,57 Q121,54 129,57" fill="none" stroke="#1f1b1d" stroke-width="2.4" stroke-linecap="round" />
+                <ellipse cx="97" cy="64" rx="4.2" ry="2.5" fill="#ffffff" />
+                <circle cx="97.5" cy="64" r="2.1" fill="#181517" />
+                <ellipse cx="121" cy="64" rx="4.2" ry="2.5" fill="#ffffff" />
+                <circle cx="120.5" cy="64" r="2.1" fill="#181517" />
+                <path d="M109,64 L107,77 L112,78" fill="none" stroke="#b97b59" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M101,87 Q109,90 117,87" fill="none" stroke="#9f5f47" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <div class="vertical-edge-text">NETWORK ENGINEERING</div>
+
+            <div class="relative z-[6] mx-3 -mt-6 bg-[#14161d] text-white py-1.5 px-2.5 rounded-[3px] shadow-md border border-white/10 text-center transform -rotate-[2deg]">
+              <span class="font-condensed font-bold text-[12.5px] tracking-[0.06em] uppercase block">
+                MUHAMMAD ALFARI YUSOF
+              </span>
+            </div>
+
+            <div class="relative mt-2 h-[54px] w-full overflow-hidden">
+              <svg viewBox="0 0 226 56" class="w-full h-full" preserveAspectRatio="none">
+                <path d="M0,18 Q48,4 82,34 T152,44 L226,18 L226,56 L0,56 Z" fill="#14161d" />
+                <path d="M0,34 Q65,24 115,48 L226,32 L226,56 L0,56 Z" fill="#0b0d12" opacity="0.85" />
+              </svg>
+              <span class="absolute bottom-2.5 left-4 font-condensed font-bold text-[13px] tracking-[0.06em] text-white uppercase">
+                PORTFOLIO
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT SECTION (#about) -->
+    <section id="about" data-stagger-root class="relative z-10 w-full max-w-[1040px] mx-auto px-6 sm:px-10 pt-20 pb-20">
+      <div>
+        <p style="--i:0" class="reveal-popup stagger-item text-[11px] font-semibold tracking-[0.22em] text-white/75 uppercase mb-3">
+          ABOUT ME
+        </p>
+
+        <h2 style="--i:1" class="reveal-popup stagger-item text-[34px] sm:text-[48px] lg:text-[56px] font-extrabold tracking-[-0.03em] leading-[1.08] text-white drop-shadow-[0_4px_18px_rgba(62,12,8,0.18)]">
+          Problem Solver. Digital Generalist.
+        </h2>
+
+        <div class="mt-9 sm:mt-11 flex flex-col sm:flex-row items-start gap-7 sm:gap-9">
+          <!-- Empty Circular Avatar Frame (No Photo Added Yet) -->
+          <div style="--i:2" class="avatar-empty-frame reveal-popup stagger-item" aria-label="Profile photo frame"></div>
+
+          <div class="flex-1 max-w-[730px]">
+            <div style="--i:3" class="reveal-popup stagger-item flex items-center gap-2.5">
+              <h3 class="text-[19px] sm:text-[21px] font-extrabold tracking-[0.03em] text-white uppercase">
+                JOSHUA SUAREZ
+              </h3>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-label="Verified">
+                <circle cx="12" cy="12" r="10" fill="#3b82f6" />
+                <path d="M8.5 12.2L10.8 14.5L15.6 9.6" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <div style="--i:4" class="reveal-popup stagger-item flex flex-wrap items-center gap-8 sm:gap-11 mt-3.5">
+              <div>
+                <div class="text-[10px] font-semibold tracking-[0.16em] text-white/70 uppercase">
+                  PROJECTS
+                </div>
+                <div class="text-[18px] font-extrabold text-white mt-0.5 leading-tight">
+                  2
+                </div>
+              </div>
+
+              <div>
+                <div class="text-[10px] font-semibold tracking-[0.16em] text-white/70 uppercase">
+                  BSIT STUDENT
+                </div>
+                <div class="text-[18px] font-extrabold text-white mt-0.5 leading-tight">
+                  2026
+                </div>
+              </div>
+            </div>
+
+            <p style="--i:5" class="reveal-popup stagger-item text-[13.5px] sm:text-[14px] leading-[1.72] text-white/90 mt-5 font-normal">
+I am a Bachelor of Science in Information Technology 2nd Year student at Siargao Island Institute of Technology, passionate about software development, web technologies, and digital innovation. I enjoy exploring how technology can address real-world problems through practical applications, database-driven systems, and digital solutions.
+
+Throughout my academic journey, I have developed experience in programming, system development, database management, and AI-assisted workflows. I have also worked on technology-driven projects focused on addressing community needs, including a community-based Lost and Found Management System.
+
+My academic journey has been marked by achievements such as multiple Dean's List distinctions, research recognitions, and participation in programming and technology-related competitions. Beyond academics, I serve as the Governor of the Information Technology department, where I continue to develop my leadership, communication, and organizational skills.
+
+I am continuously expanding my technical knowledge, exploring emerging technologies, and working toward becoming a skilled IT professional capable of building meaningful and reliable digital solutions.            </p>
+
+            <p style="--i:6" class="reveal-popup stagger-item text-[13.5px] sm:text-[14px] text-white/90 mt-5">
+              Want to know more about my experience?
+              <a href="#resume" id="downloadResumeLink" class="font-bold text-white underline underline-offset-4 decoration-white/80 hover:decoration-white ml-0.5">
+                Download my resume
+              </a>.
+            </p>
+          </div>
+        </div>
+
+        <!-- 5-Category Highlights Grid -->
+        <div class="mt-11">
+          <p class="reveal-popup text-[10.5px] font-semibold tracking-[0.2em] text-white/70 uppercase mb-4">
+            HIGHLIGHTS &amp; BACKGROUND
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- 1. Academic Achievements -->
+            <article class="glass-surface-card reveal-popup p-5 flex flex-col justify-between">
+              <div>
+                <p class="text-[10px] font-semibold tracking-[0.18em] text-white/65 uppercase mb-1.5">
+                  01 · ACADEMICS
+                </p>
+                <h4 class="text-[16.5px] font-bold text-white tracking-[-0.01em] mb-3">
+                  Academic Achievements
+                </h4>
+                <ul class="space-y-2 text-[13px] leading-[1.55] text-white/88 list-disc pl-4 marker:text-white/70">
+                  <li>Dean's List</li>
+                  <li>Best Capstone Paper and System (if awarded)</li>
+                  <li>Research recognitions</li>
+                  <li>Quiz Bee participation</li>
+                  <li>Speed Typing achievement</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 2. Projects -->
+            <article class="glass-surface-card reveal-popup reveal-delay-1 p-5 flex flex-col justify-between">
+              <div>
+                <p class="text-[10px] font-semibold tracking-[0.18em] text-white/65 uppercase mb-1.5">
+                  02 · BUILDS &amp; SYSTEMS
+                </p>
+                <h4 class="text-[16.5px] font-bold text-white tracking-[-0.01em] mb-3">
+                  Projects
+                </h4>
+                <ul class="space-y-2 text-[13px] leading-[1.55] text-white/88 list-disc pl-4 marker:text-white/70">
+                  <li>Siargao Lost and Found Management System</li>
+                  <li>Database-driven applications</li>
+                  <li>PHP, MySQL, HTML, CSS, JavaScript projects</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 3. Leadership & Involvement -->
+            <article class="glass-surface-card reveal-popup reveal-delay-2 p-5 flex flex-col justify-between">
+              <div>
+                <p class="text-[10px] font-semibold tracking-[0.18em] text-white/65 uppercase mb-1.5">
+                  03 · COMMUNITY &amp; ROLES
+                </p>
+                <h4 class="text-[16.5px] font-bold text-white tracking-[-0.01em] mb-3">
+                  Leadership &amp; Involvement
+                </h4>
+                <ul class="space-y-2 text-[13px] leading-[1.55] text-white/88 list-disc pl-4 marker:text-white/70">
+                  <li>CIT Department Governor</li>
+                  <li>DOST Project Green Wave Startup Caravan Participant</li>
+                  <li>Siargao Climate Change Congress Business Pitching Participant</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 4. Technical Skills -->
+            <article class="glass-surface-card reveal-popup reveal-delay-1 p-5 flex flex-col justify-between">
+              <div>
+                <p class="text-[10px] font-semibold tracking-[0.18em] text-white/65 uppercase mb-1.5">
+                  04 · CORE CAPABILITIES
+                </p>
+                <h4 class="text-[16.5px] font-bold text-white tracking-[-0.01em] mb-3">
+                  Technical Skills
+                </h4>
+                <ul class="space-y-2 text-[13px] leading-[1.55] text-white/88 list-disc pl-4 marker:text-white/70">
+                  <li>Programming</li>
+                  <li>Web Development</li>
+                  <li>Database Management</li>
+                  <li>Software Testing</li>
+                  <li>AI Tools and Prompt Engineering</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 5. Training & Workshops -->
+            <article class="glass-surface-card reveal-popup reveal-delay-2 md:col-span-2 lg:col-span-2 p-5 flex flex-col justify-between">
+              <div>
+                <p class="text-[10px] font-semibold tracking-[0.18em] text-white/65 uppercase mb-1.5">
+                  05 · CONTINUOUS GROWTH
+                </p>
+                <h4 class="text-[16.5px] font-bold text-white tracking-[-0.01em] mb-3">
+                  Training &amp; Workshops
+                </h4>
+                <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-[13px] leading-[1.55] text-white/88 list-disc pl-4 marker:text-white/70">
+                  <li>Virtual Assistance training</li>
+                  <li>AI-related workshops</li>
+                  <li>Technology seminars and bootcamps</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: CURRENTLY + Interactive TRAIT Card Stack -->
+      <div class="reveal-popup reveal-delay-3 mt-12 sm:mt-16 pt-2 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+        <div>
+          <p class="text-[10.5px] font-semibold tracking-[0.2em] text-white/70 uppercase mb-4">
+            CURRENTLY
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-9">
+            <div class="flex items-center gap-3.5">
+              <div class="currently-icon-badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div>
+                <div class="text-[13.5px] font-bold text-white leading-snug">Building</div>
+                <div class="text-[12px] text-white/75 leading-snug mt-0.5">Web &amp; digital projects</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3.5">
+              <div class="currently-icon-badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 3h6"></path>
+                  <path d="M10 3v6.5L5.5 18a2 2 0 0 0 1.7 3h9.6a2 2 0 0 0 1.7-3L14 9.5V3"></path>
+                  <path d="M8.5 14h7"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="text-[13.5px] font-bold text-white leading-snug">Exploring</div>
+                <div class="text-[12px] text-white/75 leading-snug mt-0.5">Software testing &amp; QA</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3.5">
+              <div class="currently-icon-badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                  <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+                  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                  <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="text-[13.5px] font-bold text-white leading-snug">Learning</div>
+                <div class="text-[12px] text-white/75 leading-snug mt-0.5">Full-stack development</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="self-start lg:self-end pr-4 pt-4">
+          <div id="traitDeck" class="trait-deck" role="button" tabindex="0" aria-label="Cycle trait card" title="Click to view next trait">
+            <div class="trait-card-layer trait-card-back-2" aria-hidden="true"></div>
+            <div class="trait-card-layer trait-card-back-1" aria-hidden="true"></div>
+            <div class="trait-card-layer trait-card-front">
+              <span class="text-[10px] font-semibold tracking-[0.2em] text-white/60 uppercase">
+                TRAIT
+              </span>
+              <span id="traitLabel" class="text-[20px] font-extrabold tracking-[-0.02em] text-white">
+                Detail-Oriented
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PORTFOLIO SECTION (#portfolio) -->
+    <section id="portfolio" class="relative z-10 w-full max-w-[1040px] mx-auto px-6 sm:px-10 pt-16 pb-20">
+      <p class="reveal-popup text-[11px] font-semibold tracking-[0.22em] text-white/75 uppercase mb-3">
+        SELECTED WORK
+      </p>
+      <h2 class="reveal-popup reveal-delay-1 text-[32px] sm:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.1] text-white mb-8">
+        Portfolio Projects
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="glass-surface-card reveal-popup reveal-delay-1 p-6 flex flex-col justify-between">
+          <div>
+            <p class="text-[10.5px] font-semibold tracking-[0.18em] text-white/65 uppercase mb-2">
+              3D &amp; INTERACTIVE WEB
+            </p>
+            <h3 class="text-[18px] font-bold text-white mb-2">3D Badge &amp; Motion Lab</h3>
+            <p class="text-[13px] leading-[1.65] text-white/85">
+              Interactive physics-driven lanyard badge and custom articulated motion experiments built for responsive web interfaces.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/15 text-[12px] font-semibold text-white/90">
+            WebGL · JavaScript · UI Motion
+          </div>
+        </article>
+
+        <article class="glass-surface-card reveal-popup reveal-delay-2 p-6 flex flex-col justify-between">
+          <div>
+            <p class="text-[10.5px] font-semibold tracking-[0.18em] text-white/65 uppercase mb-2">
+              SYSTEMS &amp; QA TESTING
+            </p>
+            <h3 class="text-[18px] font-bold text-white mb-2">RFID &amp; QR Tracking Platform</h3>
+            <p class="text-[13px] leading-[1.65] text-white/85">
+              Database-driven identification and tracking workflows verified with structured test cases and quality assurance checks.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/15 text-[12px] font-semibold text-white/90">
+            Databases · RFID/QR · Software QA
+          </div>
+        </article>
+
+        <article class="glass-surface-card reveal-popup reveal-delay-3 p-6 flex flex-col justify-between">
+          <div>
+            <p class="text-[10.5px] font-semibold tracking-[0.18em] text-white/65 uppercase mb-2">
+              WEB APPLICATIONS
+            </p>
+            <h3 class="text-[18px] font-bold text-white mb-2">Workflow &amp; Operations Suite</h3>
+            <p class="text-[13px] leading-[1.65] text-white/85">
+              Practical web tools combining clean front-end architecture, structured data handling, and AI-assisted digital workflows.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-white/15 text-[12px] font-semibold text-white/90">
+            Full-Stack · Automation · Web UI
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. CONTACT SECTION (#contact) -->
+    <section id="contact" class="relative z-10 w-full max-w-[1040px] mx-auto px-6 sm:px-10 pt-14 pb-24">
+      <div class="glass-surface-card reveal-popup reveal-delay-1 p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+        <div class="max-w-[540px]">
+          <p class="text-[11px] font-semibold tracking-[0.22em] text-white/75 uppercase mb-2.5">
+            GET IN TOUCH
+          </p>
+          <h2 class="text-[30px] sm:text-[38px] font-extrabold tracking-[-0.03em] leading-[1.12] text-white">
+            Let's Build Something Useful
+          </h2>
+          <p class="text-[13.5px] sm:text-[14px] leading-[1.7] text-white/85 mt-3">
+            Available for creative front-end development, 3D web interactions, software testing, and digital systems projects.
+          </p>
+        </div>
+
+        <form id="contactForm" class="w-full md:w-[390px] flex flex-col gap-3">
+          <input
+            type="text"
+            id="contactName"
+            placeholder="Your name"
+            required
+            class="w-full px-4 py-2.5 rounded-[10px] bg-black/30 border border-white/20 text-[13.5px] text-white placeholder-white/60 focus:outline-none focus:border-white/50"
+          />
+          <input
+            type="email"
+            id="contactEmail"
+            placeholder="Your email"
+            required
+            class="w-full px-4 py-2.5 rounded-[10px] bg-black/30 border border-white/20 text-[13.5px] text-white placeholder-white/60 focus:outline-none focus:border-white/50"
+          />
+          <textarea
+            id="contactMessage"
+            rows="3"
+            placeholder="Project details or message..."
+            required
+            class="w-full px-4 py-2.5 rounded-[10px] bg-black/30 border border-white/20 text-[13.5px] text-white placeholder-white/60 focus:outline-none focus:border-white/50 resize-none"
+          ></textarea>
+          <button type="submit" class="btn-primary-blue justify-center mt-1">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Iron Spider-Drone: centred, spins in place, layered behind all page content -->
+    <div id="mechSpider" class="spider-actor" aria-hidden="true" title="Mechanical Spider">
+      <div class="spider-spin">
+      <svg viewBox="0 0 220 230" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="chromeV" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#6b7280" />
+            <stop offset="30%" stop-color="#f3f4f6" />
+            <stop offset="55%" stop-color="#9ca3af" />
+            <stop offset="85%" stop-color="#e5e7eb" />
+            <stop offset="100%" stop-color="#4b5563" />
+          </linearGradient>
+          <linearGradient id="chromeH" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f9fafb" />
+            <stop offset="45%" stop-color="#9ca3af" />
+            <stop offset="75%" stop-color="#374151" />
+            <stop offset="100%" stop-color="#d1d5db" />
+          </linearGradient>
+          <linearGradient id="crimsonArmor" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ef233c" />
+            <stop offset="50%" stop-color="#c1121f" />
+            <stop offset="100%" stop-color="#780000" />
+          </linearGradient>
+          <linearGradient id="carbonBlack" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2b2d35" />
+            <stop offset="45%" stop-color="#14151a" />
+            <stop offset="100%" stop-color="#07080a" />
+          </linearGradient>
+        </defs>
+
+        <!-- Left Legs -->
+        <g id="leg-L1" class="spider-leg" style="transform-origin: 96px 76px;">
+          <rect x="76" y="73" width="20" height="6" rx="2" fill="url(#chromeH)" />
+          <path d="M77,76 L64,56 L69,53 L81,73 Z" fill="url(#carbonBlack)" stroke="#3f3f46" stroke-width="0.7" />
+          <circle cx="66.5" cy="54.5" r="3.4" fill="url(#chromeV)" stroke="#18181b" stroke-width="0.8" />
+          <polygon points="64.5,52 63,30 67.5,30 68.5,52" fill="url(#chromeV)" stroke="#27272a" stroke-width="0.6" />
+        </g>
+        <g id="leg-L2" class="spider-leg" style="transform-origin: 94px 83px;">
+          <rect x="65" y="80" width="29" height="6.5" rx="2" fill="url(#chromeH)" />
+          <path d="M66,83 L48,56 L54,53 L71,80 Z" fill="url(#carbonBlack)" stroke="#3f3f46" stroke-width="0.7" />
+          <circle cx="51" cy="54.5" r="3.8" fill="url(#chromeV)" stroke="#18181b" stroke-width="0.8" />
+          <polygon points="48.5,52 46,24 51,24 53,52" fill="url(#chromeV)" stroke="#27272a" stroke-width="0.6" />
+        </g>
+        <g id="leg-L3" class="spider-leg" style="transform-origin: 93px 91px;">
+          <rect x="70" y="88" width="23" height="6.5" rx="2" fill="url(#chromeH)" />
+          <path d="M71,91 L53,115 L59,119 L76,94 Z" fill="url(#carbonBlack)" stroke="#3f3f46" stroke-width="0.7" />
+          <circle cx="56" cy="117" r="3.8" fill="url(#chromeV)" stroke="#18181b" stroke-width="0.8" />
+          <path d="M53,119 L45,162 L51,163 L59,120 Z" fill="url(#carbonBlack)" stroke="#27272a" stroke-width="0.7" />
+          <polygon points="46,162 41,196 44.5,196.5 50.5,163" fill="url(#chromeV)" stroke="#27272a" stroke-width="0.6" />
+        </g>
+        <g id="leg-L4" class="spider-leg" style="transform-origin: 94px 98px;">
+          <rect x="63" y="95" width="31" height="6.5" rx="2" fill="url(#chromeH)" />
+          <path d="M64,98 L39,116 L45,121 L69,101 Z" fill="url(#carbonBlack)" stroke="#3f3f46" stroke-width="0.7" />
+          <circle cx="42" cy="118.5" r="4" fill="url(#chromeV)" stroke="#18181b" stroke-width="0.8" />
+          <path d="M39,120 L29,166 L36,167 L45,121 Z" fill="url(#carbonBlack)" stroke="#27272a" stroke-width="0.7" />
+          <polygon points="30,166 24,204 28,204.5 35,167" fill="url(#chromeV)" stroke="#27272a" stroke-width="0.6" />
+        </g>
+
+        <!-- Right Legs -->
+        <g id="leg-R1" class="spider-leg" style="transform-origin: 124px 76px;">
+          <rect x="124" y="73" width="20" height="6" rx="2" fill="url(#chromeH)" />
+          <path d="M143,76 L156,56 L151,53 L139,73 Z" fill="url(#carbonBlack)" stroke="#3f3f46" stroke-width="0.7" />
+          <circle cx="153.5" cy="54.5" r="3.4" fill="url(#chromeV)" stroke="#18181b" stroke-width="0.8" />
+          <polygon points="155.5,52 157,30 152.5,30 151.5,52" fill="url(#chromeV)" stroke="#27272a" stroke-width="0.6" />
+        </g>
+        <g id="leg-R2" class="spider-leg" style="transform-origin: 126px 83px;">
+          <rect x="126" y="80" width="29" height="6.5" rx="2" fill="url(#chromeH)" />
+          <path d="M154,83 L172,56 L166,53 L149,80 Z" fill="url(#carbonBlack)" stroke="#3f3f46" stroke-width="0.7" />
+          <circle cx="169" cy="54.5" r="3.8" fill="url(#chromeV)" stroke="#18181b" stroke-width="0.8" />
+          <polygon points="171.5,52 174,24 169,24 167,52" fill="url(#chromeV)" stroke="#27272a" stroke-width="0.6" />
+        </g>
+        <g id="leg-R3" class="spider-leg" style="transform-origin: 127px 91px;">
+          <rect x="127" y="88" width="23" height="6.5" rx="2" fill="url(#chromeH)" />
+          <path d="M149,91 L167,115 L161,119 L144,94 Z" fill="url(#carbonBlack)" stroke="#3f3f46" stroke-width="0.7" />
+          <circle cx="164" cy="117" r="3.8" fill="url(#chromeV)" stroke="#18181b" stroke-width="0.8" />
+          <path d="M167,119 L175,162 L169,163 L161,120 Z" fill="url(#carbonBlack)" stroke="#27272a" stroke-width="0.7" />
+          <polygon points="174,162 179,196 175.5,196.5 169.5,163" fill="url(#chromeV)" stroke="#27272a" stroke-width="0.6" />
+        </g>
+        <g id="leg-R4" class="spider-leg" style="transform-origin: 126px 98px;">
+          <rect x="126" y="95" width="31" height="6.5" rx="2" fill="url(#chromeH)" />
+          <path d="M156,98 L181,116 L175,121 L151,101 Z" fill="url(#carbonBlack)" stroke="#3f3f46" stroke-width="0.7" />
+          <circle cx="178" cy="118.5" r="4" fill="url(#chromeV)" stroke="#18181b" stroke-width="0.8" />
+          <path d="M181,120 L191,166 L184,167 L175,121 Z" fill="url(#carbonBlack)" stroke="#27272a" stroke-width="0.7" />
+          <polygon points="190,166 196,204 192,204.5 185,167" fill="url(#chromeV)" stroke="#27272a" stroke-width="0.6" />
+        </g>
+
+        <!-- Pedipalps & Head -->
+        <g id="pedipalp-L" style="transform-origin: 96px 65px;">
+          <path d="M96,65 L86,62 L83,42 L93,34 L97,38 L89,44 L91,58 L97,60 Z" fill="url(#crimsonArmor)" stroke="#450a0a" stroke-width="0.7" />
+          <polygon points="94,35 103,33 102,37 95,38" fill="url(#chromeV)" />
+        </g>
+        <g id="pedipalp-R" style="transform-origin: 124px 65px;">
+          <path d="M124,65 L134,62 L137,42 L127,34 L123,38 L131,44 L129,58 L123,60 Z" fill="url(#crimsonArmor)" stroke="#450a0a" stroke-width="0.7" />
+          <polygon points="126,35 117,33 118,37 125,38" fill="url(#chromeV)" />
+        </g>
+
+        <rect x="97" y="38" width="26" height="27" rx="9" fill="url(#carbonBlack)" stroke="#3f3f46" stroke-width="0.9" />
+        <ellipse cx="110" cy="46" rx="8" ry="4" fill="#ffffff" opacity="0.14" />
+        <circle cx="103" cy="39" r="2" fill="url(#chromeV)" />
+        <circle cx="117" cy="39" r="2" fill="url(#chromeV)" />
+
+        <rect x="101" y="65" width="18" height="44" rx="3" fill="url(#chromeV)" stroke="#18181b" stroke-width="0.9" />
+        <line x1="110" y1="65" x2="110" y2="114" stroke="#18181b" stroke-width="1.6" />
+        <rect x="95" y="72" width="30" height="6" rx="1.5" fill="url(#chromeH)" stroke="#27272a" stroke-width="0.6" />
+        <rect x="94" y="84" width="32" height="7" rx="1.5" fill="url(#chromeH)" stroke="#27272a" stroke-width="0.6" />
+        <rect x="96" y="97" width="28" height="6" rx="1.5" fill="url(#chromeH)" stroke="#27272a" stroke-width="0.6" />
+
+        <!-- Abdomen & Hexagonal Web -->
+        <rect x="107.5" y="182" width="5" height="26" rx="1.5" fill="url(#chromeV)" stroke="#18181b" stroke-width="0.7" />
+        <polygon points="99,109 121,109 148,131 148,175 117,196 115,190 141,171 141,134 118,115 102,115 79,134 79,171 105,190 103,196 72,175 72,131" fill="url(#crimsonArmor)" stroke="#450a0a" stroke-width="0.9" />
+        <polygon points="110,117 139,134 139,170 110,187 81,170 81,134" fill="url(#carbonBlack)" stroke="#27272a" stroke-width="1.1" />
+        <line x1="110" y1="117" x2="110" y2="187" stroke="#3f3f46" stroke-width="1.1" />
+        <line x1="81" y1="134" x2="139" y2="170" stroke="#3f3f46" stroke-width="1.1" />
+        <line x1="139" y1="134" x2="81" y2="170" stroke="#3f3f46" stroke-width="1.1" />
+        <polygon points="110,126 131,139 131,165 110,178 89,165 89,139" fill="none" stroke="#3f3f46" stroke-width="1" />
+        <polygon points="110,135 123,143 123,161 110,169 97,161 97,143" fill="none" stroke="#3f3f46" stroke-width="1" />
+      </svg>
+      </div>
+    </div>
+
+    <!-- Subtle Feedback Toast -->
+    <div id="feedbackToast" class="subtle-toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+    (function () {
+      /* 1. Ambient Starfield */
+      const canvas = document.getElementById('starfield');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.floor((canvas.width * canvas.height) / 14500);
+        stars = [];
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() < 0.18 ? 1.5 : 0.85,
+            alpha: 0.25 + Math.random() * 0.65
+          });
+        }
+        drawStars();
+      }
+
+      function drawStars() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of stars) {
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 245, 236, ${s.alpha})`;
+          ctx.fill();
+        }
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      /* 2. Toast Notification Helper */
+      const toastEl = document.getElementById('feedbackToast');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2200);
+      }
+
+      /* 3. Smooth Scroll Navigation, One-Time Reveals & Active Pill Sync */
+      const navItems = document.querySelectorAll('.nav-item[data-section]');
+      const sectionIds = ['home', 'about', 'portfolio', 'contact'];
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let navScrolling = false;
+      let navScrollToken = 0;
+
+      function setActiveSection(sectionId) {
+        navItems.forEach((item) => {
+          item.classList.toggle('active', item.getAttribute('data-section') === sectionId);
+        });
+      }
+
+      function syncActiveNavOnScroll() {
+        if (navScrolling) return;
+        const scrollPos = window.scrollY + window.innerHeight * 0.34;
+        let currentSection = 'home';
+
+        for (const id of sectionIds) {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= scrollPos) {
+            currentSection = id;
+          }
+        }
+        setActiveSection(currentSection);
+      }
+
+      window.addEventListener('scroll', syncActiveNavOnScroll, { passive: true });
+
+      /* --- Reveal engine: every element animates in once, never restarts while scrolling --- */
+      const REVEAL_DONE_MS = 1500;
+      const pendingReveals = new Set();
+      let itemObserver = null;
+      let groupObserver = null;
+
+      function markVisible(el) {
+        el.classList.add('is-visible');
+        setTimeout(() => {
+          if (el.classList.contains('is-visible')) el.classList.add('reveal-done');
+        }, REVEAL_DONE_MS);
+      }
+
+      function revealTarget(target) {
+        pendingReveals.delete(target);
+        if (target.hasAttribute('data-stagger-root')) {
+          target.querySelectorAll('.stagger-item').forEach(markVisible);
+          if (groupObserver) groupObserver.unobserve(target);
+        } else {
+          markVisible(target);
+          if (itemObserver) itemObserver.unobserve(target);
+        }
+      }
+
+      function handleIntersections(entries) {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          // While a nav click is scrolling, hold reveals until the page has landed.
+          if (navScrolling) pendingReveals.add(entry.target);
+          else revealTarget(entry.target);
+        });
+      }
+
+      function flushPendingReveals() {
+        const vh = window.innerHeight;
+        Array.from(pendingReveals).forEach((target) => {
+          const r = target.getBoundingClientRect();
+          const limit = target.hasAttribute('data-stagger-root') ? 0.78 : 0.94;
+          if (r.top < vh * limit && r.bottom > 0) revealTarget(target);
+          else pendingReveals.delete(target);
+        });
+      }
+
+      // The About intro replays only when the person navigates back after it was fully off-screen.
+      function replayStaggerIfOffscreen(root) {
+        const items = root.querySelectorAll('.stagger-item.is-visible');
+        if (!items.length) return;
+        const r = root.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight) return;
+        items.forEach((el) => {
+          el.classList.add('no-transition');
+          el.classList.remove('is-visible', 'reveal-done');
+        });
+        void root.offsetHeight;
+        items.forEach((el) => el.classList.remove('no-transition'));
+        if (groupObserver) groupObserver.observe(root);
+      }
+
+      if ('IntersectionObserver' in window && !reducedMotion) {
+        itemObserver = new IntersectionObserver(handleIntersections, {
+          threshold: 0.12,
+          rootMargin: '0px 0px -6% 0px'
+        });
+        groupObserver = new IntersectionObserver(handleIntersections, {
+          threshold: 0,
+          rootMargin: '0px 0px -22% 0px'
+        });
+        document.querySelectorAll('.reveal-popup:not(.stagger-item)').forEach((el) => itemObserver.observe(el));
+        document.querySelectorAll('[data-stagger-root]').forEach((el) => groupObserver.observe(el));
+      } else {
+        document.querySelectorAll('.reveal-popup').forEach((el) => el.classList.add('is-visible', 'reveal-done'));
+      }
+
+      /* --- Nav scrolling: wait until the smooth scroll really stops before releasing the lock --- */
+      function onScrollSettled(destY, callback) {
+        let lastY = window.scrollY;
+        let stableFrames = 0;
+        let frames = 0;
+        const startedAt = performance.now();
+
+        (function check() {
+          frames += 1;
+          const y = window.scrollY;
+          stableFrames = Math.abs(y - lastY) > 0.5 ? 0 : stableFrames + 1;
+          lastY = y;
+          const stillTravelling = Math.abs(destY - y) > 2 && frames <= 30;
+          if ((stableFrames >= 8 && !stillTravelling) || performance.now() - startedAt > 3000) {
+            callback();
+          } else {
+            requestAnimationFrame(check);
+          }
+        })();
+      }
+
+      function goToSection(targetId) {
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+
+        navScrolling = true;
+        const token = ++navScrollToken;
+        setActiveSection(targetId);
+
+        const maxY = document.documentElement.scrollHeight - window.innerHeight;
+        const destY = Math.max(0, Math.min(maxY, targetEl.getBoundingClientRect().top + window.scrollY));
+
+        if (targetEl.hasAttribute('data-stagger-root')) replayStaggerIfOffscreen(targetEl);
+        targetEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+
+        onScrollSettled(destY, () => {
+          if (token !== navScrollToken) return;
+          navScrolling = false;
+          flushPendingReveals();
+        });
+      }
+
+      navItems.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          goToSection(link.getAttribute('data-section'));
+        });
+      });
+
+      /* 4. Audio Toggle & Quick Actions */
+      const audioToggle = document.getElementById('audioToggle');
+      const iconSoundOn = document.getElementById('iconSoundOn');
+      const iconSoundOff = document.getElementById('iconSoundOff');
+      let isMuted = false;
+
+      audioToggle.addEventListener('click', () => {
+        isMuted = !isMuted;
+        iconSoundOn.classList.toggle('hidden', isMuted);
+        iconSoundOff.classList.toggle('hidden', !isMuted);
+        showToast(isMuted ? 'Audio muted' : 'Audio enabled');
+      });
+
+      document.getElementById('btnViewProjects').addEventListener('click', () => {
+        goToSection('portfolio');
+      });
+
+      document.getElementById('btnContactMe').addEventListener('click', () => {
+        goToSection('contact');
+      });
+
+      document.querySelectorAll('.social-tile').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          showToast(`${link.getAttribute('data-social')} — @alfariyusuf`);
+        });
+      });
+
+      document.getElementById('downloadResumeLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast('Preparing Joshua Suarez Resume...');
+      });
+
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById('contactName').value.trim();
+        showToast(`Message sent${nameVal ? ` by ${nameVal}` : ''}!`);
+        e.target.reset();
+      });
+
+      /* 5. Interactive TRAIT Card Deck */
+      const traits = ['Detail-Oriented', 'Problem Solver', 'Quality-Driven', 'Adaptable', 'Analytical'];
+      let traitIndex = 0;
+      const traitDeck = document.getElementById('traitDeck');
+      const traitLabel = document.getElementById('traitLabel');
+
+      function cycleTrait() {
+        traitIndex = (traitIndex + 1) % traits.length;
+        traitLabel.style.opacity = '0';
+        setTimeout(() => {
+          traitLabel.textContent = traits[traitIndex];
+          traitLabel.style.opacity = '1';
+        }, 120);
+      }
+
+      traitLabel.style.transition = 'opacity 0.15s ease';
+      traitDeck.addEventListener('click', cycleTrait);
+      traitDeck.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          cycleTrait();
+        }
+      });
+
+      /* 6. Interactive Hanging ID Badge Pendulum Physics */
+      const pivot = document.getElementById('lanyardPivot');
+      const restAngle = -16.5;
+      let currentAngle = restAngle;
+      let velocity = 0;
+      let isDragging = false;
+      let startX = 0;
+      let dragStartAngle = restAngle;
+
+      const stiffness = 0.045;
+      const damping = 0.965;
+
+      function updateSpring() {
+        if (!isDragging) {
+          const force = (restAngle - currentAngle) * stiffness;
+          velocity = (velocity + force) * damping;
+          currentAngle += velocity;
+        }
+        const scaleSuffix = window.innerWidth <= 1024 && window.innerWidth > 768 ? ' scale(0.84)' : '';
+        pivot.style.transform = `rotate(${currentAngle.toFixed(3)}deg)${scaleSuffix}`;
+        requestAnimationFrame(updateSpring);
+      }
+
+      pivot.addEventListener('mouseenter', () => {
+        if (!isDragging) velocity += -1.35;
+      });
+
+      pivot.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.clientX;
+        dragStartAngle = currentAngle;
+        velocity = 0;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const deltaX = e.clientX - startX;
+        currentAngle = Math.max(-34, Math.min(4, dragStartAngle - deltaX * 0.08));
+        velocity = 0;
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        velocity = (restAngle - currentAngle) * 0.12;
+      });
+
+      requestAnimationFrame(updateSpring);
+
+      /* 7. Iron Spider-Drone
+         The spin itself is a pure CSS transform animation (compositor-driven, no JS per frame).
+         JS only decides how visible the drone should be, by measuring how much of its area is
+         currently covered by readable content, and eases the opacity toward that value. */
+      const spiderEl = document.getElementById('mechSpider');
+      const SPIDER_MIN_OPACITY = 0.14;
+
+      const spiderState = {
+        ready: false,
+        current: 0,
+        target: 0,
+        dirty: true,
+        activeUntil: 0,
+        lastFrame: 0,
+        rafId: 0
+      };
+
+      // Elements that count as content as a whole box.
+      const spiderBoxEls = Array.from(document.querySelectorAll([
+        '.nav-pill-container',
+        '.glass-surface-card',
+        '.btn-primary-blue',
+        '.btn-secondary-dark',
+        '.social-tile',
+        '.lanyard-pivot',
+        '.avatar-empty-frame',
+        '.trait-deck',
+        '.currently-icon-badge'
+      ].join(',')));
+
+      // Loose text is measured line by line so empty space beside a heading is not counted.
+      const SPIDER_TEXT_EXCLUDE = '.glass-surface-card, .lanyard-pivot, .trait-deck, #mechSpider, #preloaderOverlay, button, svg, script, style, .subtle-toast, .nav-pill-container';
+      const spiderTextNodes = [];
+      sectionIds.forEach((id) => {
+        const root = document.getElementById(id);
+        if (!root) return;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const parent = node.parentElement;
+            return parent && parent.closest(SPIDER_TEXT_EXCLUDE) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        while (walker.nextNode()) spiderTextNodes.push(walker.currentNode);
+      });
+
+      const measureRange = document.createRange();
+
+      function overlapArea(r, x0, y0, x1, y1) {
+        const w = Math.min(r.right, x1) - Math.max(r.left, x0);
+        const h = Math.min(r.bottom, y1) - Math.max(r.top, y0);
+        return w > 0 && h > 0 ? w * h : 0;
+      }
+
+      function measureSpiderCoverage() {
+        const sr = spiderEl.getBoundingClientRect();
+        const inset = sr.width * 0.08;
+        const x0 = sr.left + inset;
+        const x1 = sr.right - inset;
+        const y0 = sr.top + inset;
+        const y1 = sr.bottom - inset;
+        const area = (x1 - x0) * (y1 - y0);
+        if (area <= 0) return 0;
+
+        let covered = 0;
+        for (const el of spiderBoxEls) {
+          covered += overlapArea(el.getBoundingClientRect(), x0, y0, x1, y1);
+          if (covered >= area) return 1;
+        }
+        for (const node of spiderTextNodes) {
+          if (!node.isConnected) continue;
+          measureRange.selectNodeContents(node);
+          const rects = measureRange.getClientRects();
+          for (let i = 0; i < rects.length; i++) {
+            covered += overlapArea(rects[i], x0, y0, x1, y1);
+          }
+          if (covered >= area) return 1;
+        }
+        return Math.min(1, covered / area);
+      }
+
+      function smoothstep(edge0, edge1, x) {
+        const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+        return t * t * (3 - 2 * t);
+      }
+
+      function spiderTick(now) {
+        spiderState.rafId = 0;
+        const dt = Math.min(0.1, Math.max(0.001, (now - (spiderState.lastFrame || now - 16)) / 1000));
+        spiderState.lastFrame = now;
+
+        if (spiderState.dirty || now < spiderState.activeUntil) {
+          spiderState.dirty = false;
+          if (!spiderState.ready) {
+            spiderState.target = 0;
+          } else {
+            const coverage = measureSpiderCoverage();
+            spiderState.target = 1 - (1 - SPIDER_MIN_OPACITY) * smoothstep(0.006, 0.05, coverage);
+          }
+        }
+
+        const diff = spiderState.target - spiderState.current;
+        if (Math.abs(diff) > 0.003) {
+          spiderState.current += diff * (1 - Math.exp(-dt * 5));
+          spiderEl.style.opacity = spiderState.current.toFixed(3);
+        } else if (diff !== 0) {
+          spiderState.current = spiderState.target;
+          spiderEl.style.opacity = spiderState.current.toFixed(3);
+        }
+
+        if (Math.abs(spiderState.target - spiderState.current) > 0.003 || now < spiderState.activeUntil) {
+          scheduleSpiderTick();
+        } else {
+          spiderState.lastFrame = 0;
+        }
+      }
+
+      function scheduleSpiderTick() {
+        if (!spiderState.rafId) spiderState.rafId = requestAnimationFrame(spiderTick);
+      }
+
+      // Re-measure for a short while after any scroll/resize so reveal motion is accounted for too.
+      function pokeSpider(durationMs) {
+        spiderState.dirty = true;
+        spiderState.activeUntil = performance.now() + (durationMs || 1200);
+        scheduleSpiderTick();
+      }
+
+      window.addEventListener('scroll', () => pokeSpider(1200), { passive: true });
+      window.addEventListener('resize', () => pokeSpider(600));
+
+      /* 8. Preloader Progress Simulation */
+      const preloaderOverlay = document.getElementById('preloaderOverlay');
+      const preloaderNumber = document.getElementById('preloaderNumber');
+      const preloaderFill = document.getElementById('preloaderFill');
+      const loadDurationMs = 2000;
+      const loadStartTime = performance.now();
+
+      function stepPreloader(now) {
+        const elapsed = now - loadStartTime;
+        const linearT = Math.min(1, elapsed / loadDurationMs);
+        const easedT = 1 - Math.pow(1 - linearT, 2.35);
+        const currentPercent = Math.min(100, Math.round(easedT * 100));
+
+        preloaderNumber.textContent = currentPercent;
+        preloaderFill.style.width = `${currentPercent}%`;
+        preloaderOverlay.setAttribute('aria-valuenow', String(currentPercent));
+
+        if (linearT < 1) {
+          requestAnimationFrame(stepPreloader);
+        } else {
+          setTimeout(() => {
+            preloaderOverlay.classList.add('fade-out');
+            document.documentElement.classList.add('is-loaded');
+            spiderState.ready = true;
+            pokeSpider(1500);
+          }, 220);
+        }
+      }
+
+      requestAnimationFrame(stepPreloader);
+    })();
+  </script>
+</body>
+</html>
